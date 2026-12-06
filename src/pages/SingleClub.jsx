@@ -25,7 +25,7 @@ export default function SingleClub() {
     const gallaryArr = club.activities.map(activity => (
         <GalleryImg
             key={club.id + "." + activity.id}
-            src={activity.imgs[0]}
+            src={activity.mainImg}
         />
     ))
 

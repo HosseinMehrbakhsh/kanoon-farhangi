@@ -2,6 +2,10 @@ main{
     color: var(--text-primary);
 }
 
+.loading_page {
+    min-height: 80vh;
+}
+
 .single_club_btn {
     text-decoration: none;
     border: 0;

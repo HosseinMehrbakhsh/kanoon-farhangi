@@ -10,7 +10,7 @@ export default function sidebar(props) {
             <div className={`${styles.sidebar} col-10 col-sm-8 col-md-6 col-lg-4`}>
                 <div className="d-flex justify-content-between">
                     <div className="d-flex align-items-center gap-2">
-                        <img src={logo} className={styles.logo_img} alt="Azad univercity logo" width="70px" />
+                        <img src={logo} className={styles.logo_img} alt="Azad univercity logo" width={70} height={112} />
                         <div className={`d-flex flex-column ${styles.nav_title}`}>
                             <span>کانون‌های فرهنگی دانشجویان</span>
                             <span>دانشگاه آزاد اسلامی واحد قم</span>

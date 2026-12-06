@@ -22,7 +22,9 @@
 }
 
 .logo_img {
+    display: block;
     width: 35px;
+    height: auto;
 }
 
 .nav_title {

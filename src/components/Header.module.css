@@ -3,6 +3,12 @@
   background-color: var(--primary-color);
 }
 
+.logo_img {
+  display: block;
+  width: 70px;
+  height: auto;
+}
+
 .menu_icon {
   color: var(--secondary-color);
   border: 0;

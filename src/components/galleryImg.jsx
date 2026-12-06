@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import styles from "./galleryImg.module.css"
+import ImageWithFallback from "./ImageWithFallback"
 
 export default function GalleryImg(props) {
     const [isOpen, setIsOpen] = useState(false)
@@ -23,7 +24,12 @@ export default function GalleryImg(props) {
                 onClick={() => setIsOpen(true)}
                 aria-label="نمایش تصویر در اندازه بزرگ"
             >
-                <img src={props.src} className="rounded-3" width="100%" alt={props.alt ?? "تصویر گالری"} />
+                <ImageWithFallback
+                    src={props.src}
+                    className={styles.thumbnailImage}
+                    placeholderClassName={styles.thumbnailPlaceholder}
+                    alt={props.alt ?? "تصویر گالری"}
+                />
             </button>
 
             {isOpen && (
@@ -42,9 +48,10 @@ export default function GalleryImg(props) {
                     >
                         <span aria-hidden="true">&times;</span>
                     </button>
-                    <img
+                    <ImageWithFallback
                         src={props.src}
                         className={styles.fullImage}
+                        placeholderClassName={styles.fullImagePlaceholder}
                         alt={props.alt ?? "تصویر گالری"}
                         onClick={(event) => event.stopPropagation()}
                     />

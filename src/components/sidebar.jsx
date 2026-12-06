@@ -44,11 +44,7 @@ export default function sidebar(props) {
                         </li>
 
                         <li>
-                            <a href="#" onClick={props.toggleSidebar}>تماس با ما</a>
-                        </li>
-
-                        <li>
-                            <a href="#" onClick={props.toggleSidebar}>گالری</a>
+                            <a href="#contact_us" onClick={props.toggleSidebar}>تماس با ما</a>
                         </li>
                     </ul>
                 </div>

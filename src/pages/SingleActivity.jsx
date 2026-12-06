@@ -1,21 +1,105 @@
-import Data from "../data/clubs-data"
+import { useEffect, useState } from "react"
 import { useSearchParams } from "react-router-dom"
 import styles from "./SingleActivity.module.css"
 import { Link } from "react-router-dom"
 import GalleryImg from "../components/galleryImg"
+import { supabase } from "../lib/supabase"
 
-export default function SingleClub() {
+export default function SingleActivity() {
 
     const [searchParams] = useSearchParams();
     const id = searchParams.get("id");
     const clubId = searchParams.get("clubId");
-    const activity = Data.find(club => club.id == clubId)?.activities.find(item => item.id == id)
+    const [activity, setActivity] = useState(null)
+    const [admin, setAdmin] = useState(null)
+    const [isLoading, setIsLoading] = useState(true)
+    const [error, setError] = useState(null)
+    const [notFound, setNotFound] = useState(false)
 
-    let key=0;
-    const galleryArr = activity.imgs.map(img => {
-        key=key+1;
-        return <GalleryImg key={key} src={img} />
-    });
+    useEffect(() => {
+        let isCurrent = true
+
+        async function fetchActivity() {
+            setIsLoading(true)
+            setError(null)
+            setNotFound(false)
+            setActivity(null)
+            setAdmin(null)
+
+            if (!id || !clubId) {
+                setNotFound(true)
+                setIsLoading(false)
+                return
+            }
+
+            try {
+                const { data: activityData, error: activityError } = await supabase
+                    .from("activities")
+                    .select("id, club_id, title, about, location, participants, date, main_img, imgs, video")
+                    .eq("id", id)
+                    .eq("club_id", clubId)
+                    .maybeSingle()
+
+                if (activityError) throw activityError
+                if (!activityData) {
+                    if (isCurrent) setNotFound(true)
+                    return
+                }
+
+                const { data: clubData, error: clubError } = await supabase
+                    .from("clubs")
+                    .select("admin")
+                    .eq("id", clubId)
+                    .maybeSingle()
+
+                if (clubError) throw clubError
+                if (!clubData) {
+                    if (isCurrent) setNotFound(true)
+                    return
+                }
+
+                if (isCurrent) {
+                    setActivity(activityData)
+                    setAdmin(clubData.admin)
+                }
+            } catch {
+                if (isCurrent) setError("دریافت اطلاعات فعالیت با خطا مواجه شد. لطفاً دوباره تلاش کنید.")
+            } finally {
+                if (isCurrent) setIsLoading(false)
+            }
+        }
+
+        fetchActivity()
+
+        return () => {
+            isCurrent = false
+        }
+    }, [id, clubId])
+
+    if (isLoading || error || notFound || !activity) {
+        const message = isLoading
+            ? "در حال دریافت اطلاعات فعالیت..."
+            : error || "فعالیت موردنظر پیدا نشد یا به این کانون تعلق ندارد."
+
+        return (
+            <main>
+                <section className={`${styles.activity_head} py-3 py-md-4 shadow-sm`}>
+                    <div className="container">
+                        <div className="d-flex justify-content-between align-items-center gap-4">
+                            <p className="m-0" role={error || notFound ? "alert" : "status"}>{message}</p>
+                            <Link to="/activities" className={`${styles.single_activity_btn} d-flex align-items-center gap-1`}>
+                                <span>رفتن به فعالیت‌ها</span>
+                            </Link>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        )
+    }
+
+    const galleryImages = Array.isArray(activity.imgs) ? activity.imgs.filter(Boolean) : []
+    const galleryArr = galleryImages.map((img, index) => <GalleryImg key={index} src={img} />)
+    const videoUrl = typeof activity.video === "string" ? activity.video.trim() : ""
 
     return (
         <main>
@@ -82,7 +166,7 @@ export default function SingleClub() {
                                             </div>
                                             <div className="d-flex flex-column ps-3">
                                                 <span className={`${styles.stat_title} fw-semibold`}>مسئول برگزاری</span>
-                                                <span className="pt-1 small">{Data.find(club => club.id == clubId)?.admin}</span>
+                                                <span className="pt-1 small">{admin ?? "ثبت نشده"}</span>
                                             </div>
                                         </div>
                                     </div>
@@ -92,14 +176,14 @@ export default function SingleClub() {
 
                         <div className="col-11 col-lg-5 order-1 order-lg-2">
                             <div className="h-100 d-flex align-items-center justify-content-start justify-content-lg-center">
-                                <img className="rounded-3" src={activity.mainImg} alt="" width="80%" />
+                                <img className="rounded-3" src={activity.main_img} alt="" width="80%" />
                             </div>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <section className="club_gallary py-3 py-md-4">
+            {galleryArr.length > 0 && <section className="club_gallary py-3 py-md-4">
                 <div className="container pb-3">
                     <div className="d-flex justify-content-between pb-3">
                         <span className="fs-3">گالری</span>
@@ -111,9 +195,9 @@ export default function SingleClub() {
 
                     </div>
                 </div>
-            </section>
+            </section>}
 
-            <section className="Activity_Video py-3 py-md-4">
+            {videoUrl && <section className="Activity_Video py-3 py-md-4">
                 <div className="container pb-3">
                     <div className="d-flex justify-content-between pb-3">
                         <span className="fs-3">ویدیو</span>
@@ -122,11 +206,11 @@ export default function SingleClub() {
                     <div className={`${styles.video_container} d-flex justify-content-center`}>
                         <div className={`${styles.h_iframe_aparat_embed_frame}`}>
                             <span style={{ display: "block", paddingTop: "57%" }}></span>
-                            <iframe className="rounded-3" src={activity.video} allowFullScreen={true} webkitallowfullscreen="true" mozallowfullscreen="true"></iframe>
+                            <iframe className="rounded-3" src={videoUrl} allowFullScreen={true} webkitallowfullscreen="true" mozallowfullscreen="true"></iframe>
                         </div>
                     </div>
                 </div>
-            </section>
+            </section>}
 
         </main>
     )

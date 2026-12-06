@@ -81,7 +81,7 @@ export default function SingleClub() {
             : error || "کانون موردنظر پیدا نشد."
 
         return (
-            <main>
+            <main className={styles.loading_page}>
                 <section className={`${styles.club_head} py-3 py-md-4 shadow-sm`}>
                     <div className="container">
                         <div className="d-flex flex-column align-items-center">

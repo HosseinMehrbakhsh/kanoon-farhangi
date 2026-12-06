@@ -1,20 +1,63 @@
+import { useEffect, useState } from "react"
 import { useSearchParams } from "react-router-dom"
 import styles from "./Clubs-Activities.module.css"
-import ClubsData from "../data/clubs-data"
 import Activity from "../components/activity"
 import { normalizeSearchText } from "../utils/search"
+import { supabase } from "../lib/supabase"
 
 
 export default function Activities() {
     const [searchParams, setSearchParams] = useSearchParams()
+    const [activities, setActivities] = useState([])
+    const [isLoading, setIsLoading] = useState(true)
+    const [error, setError] = useState(null)
     const rawSearchQuery = searchParams.get("search") || ""
     const searchQuery = normalizeSearchText(rawSearchQuery)
 
-    const activities = ClubsData.flatMap((club) => club.activities.map((activity) => ({
-        ...activity,
-        clubId: club.id,
-        clubTitle: club.title,
-    })))
+    useEffect(() => {
+        let isCurrent = true
+
+        async function fetchActivities() {
+            try {
+                const [activitiesResult, clubsResult] = await Promise.all([
+                    supabase
+                        .from("activities")
+                        .select("id, club_id, title, main_img, date")
+                        .order("club_id", { ascending: true })
+                        .order("id", { ascending: true }),
+                    supabase
+                        .from("clubs")
+                        .select("id, title")
+                        .order("id", { ascending: true }),
+                ])
+
+                if (activitiesResult.error) throw activitiesResult.error
+                if (clubsResult.error) throw clubsResult.error
+
+                const clubTitles = new Map(
+                    (clubsResult.data ?? []).map((club) => [String(club.id), club.title])
+                )
+
+                if (isCurrent) {
+                    setActivities((activitiesResult.data ?? []).map((activity) => ({
+                        ...activity,
+                        clubTitle: clubTitles.get(String(activity.club_id)) ?? "کانون نامشخص",
+                    })))
+                }
+            } catch {
+                if (isCurrent) setError("دریافت فهرست فعالیت‌ها با خطا مواجه شد. لطفاً دوباره تلاش کنید.")
+            } finally {
+                if (isCurrent) setIsLoading(false)
+            }
+        }
+
+        fetchActivities()
+
+        return () => {
+            isCurrent = false
+        }
+    }, [])
+
     const filteredActivities = searchQuery
         ? activities.filter((activity) => (
             normalizeSearchText(activity.title).includes(searchQuery)
@@ -22,13 +65,13 @@ export default function Activities() {
         ))
         : activities
 
-    const ActivitiesArr = filteredActivities.map((activity) => {
+    const activitiesArr = filteredActivities.map((activity) => {
         return (
             <Activity
-                key={`${activity.clubId}-${activity.id}`}
+                key={`${activity.club_id}-${activity.id}`}
                 id={activity.id}
-                clubId={activity.clubId}
-                img={activity.mainImg}
+                clubId={activity.club_id}
+                img={activity.main_img}
                 title={activity.title}
                 clubTitle={activity.clubTitle}
                 date={activity.date}
@@ -78,7 +121,15 @@ export default function Activities() {
                     <div className="py-4 py-md-5">
                         <div className="row g-4 d-flex justify-content-start">
 
-                            {ActivitiesArr.length > 0 ? ActivitiesArr : (
+                            {isLoading ? (
+                                <p className="text-center text-secondary m-0 fs-5 pt-3" role="status" style={{height:"55vh"}}>
+                                    در حال دریافت فعالیت‌ها...
+                                </p>
+                            ) : error ? (
+                                <p className="text-center text-danger m-0 fs-5 pt-3" role="alert" style={{height:"55vh"}}>
+                                    {error}
+                                </p>
+                            ) : activitiesArr.length > 0 ? activitiesArr : (
                                 <p className="text-center text-secondary m-0 fs-5 pt-3" role="status" style={{height:"55vh"}}>
                                     فعالیت یا کانونی با این نام پیدا نشد.
                                 </p>

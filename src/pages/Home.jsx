@@ -1,33 +1,87 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import styles from './Home.module.css'
-import data from "../data/clubs-data"
 import Club from "../components/Club"
 import Activity from "../components/activity";
+import { supabase } from "../lib/supabase"
 
 
 export default function Home() {
-    const selectedClubs = [data[0], data[1], data[2], data[3]];
+    const [clubs, setClubs] = useState([])
+    const [isLoading, setIsLoading] = useState(true)
+    const [error, setError] = useState(null)
+
+    useEffect(() => {
+        let isCurrent = true
+
+        async function fetchHomeData() {
+            try {
+                const [clubsResult, activitiesResult] = await Promise.all([
+                    supabase
+                        .from("clubs")
+                        .select("id, title, main_img, mini_about")
+                        .order("id", { ascending: true }),
+                    supabase
+                        .from("activities")
+                        .select("id, club_id, title, main_img, date")
+                        .order("id", { ascending: true }),
+                ])
+
+                if (clubsResult.error) throw clubsResult.error
+                if (activitiesResult.error) throw activitiesResult.error
+
+                const activitiesByClub = new Map()
+                for (const activity of activitiesResult.data ?? []) {
+                    const clubKey = String(activity.club_id)
+                    const clubActivities = activitiesByClub.get(clubKey) ?? []
+                    clubActivities.push(activity)
+                    activitiesByClub.set(clubKey, clubActivities)
+                }
+
+                if (isCurrent) {
+                    setClubs((clubsResult.data ?? []).map((club) => ({
+                        ...club,
+                        activities: activitiesByClub.get(String(club.id)) ?? [],
+                    })))
+                }
+            } catch {
+                if (isCurrent) setError("دریافت اطلاعات صفحه اصلی با خطا مواجه شد. لطفاً دوباره تلاش کنید.")
+            } finally {
+                if (isCurrent) setIsLoading(false)
+            }
+        }
+
+        fetchHomeData()
+
+        return () => {
+            isCurrent = false
+        }
+    }, [])
+
+    const selectedClubs = clubs.slice(0, 4)
     const clubsArr = selectedClubs.map((club) => {
         return (
             <Club
                 key={club.id}
                 id={club.id}
-                img={club.mainImg}
+                img={club.main_img}
                 title={club.title}
-                miniAbout={club.miniAbout}
+                miniAbout={club.mini_about}
             />
         )
     })
 
-    const activityArr = selectedClubs.map((club) => {
-        let lastActivity = club.activities.at(-1)
+    const activityArr = selectedClubs.flatMap((club) => {
+        const lastActivity = club.activities.at(-1)
+        if (!lastActivity) return []
+
         return (
             <Activity
                 key={club.id+"."+lastActivity.id}
                 id={lastActivity.id}
                 clubId={club.id}
                 clubTitle={club.title}
-                img={lastActivity.mainImg}
+                img={lastActivity.main_img}
                 title={lastActivity.title}
                 date={lastActivity.date}
             />
@@ -61,6 +115,16 @@ export default function Home() {
                 </div>
             </section>
 
+            {isLoading || error ? (
+                <section className="py-5">
+                    <div className="container">
+                        <p className={`text-center m-0 fs-5 ${error ? "text-danger" : "text-secondary"}`} role={error ? "alert" : "status"}>
+                            {error || "در حال دریافت اطلاعات صفحه اصلی..."}
+                        </p>
+                    </div>
+                </section>
+            ) : (
+                <>
             <section className="clubs py-2 py-md-4">
                 <div className="container">
                     <div className="clubs_container">
@@ -94,6 +158,8 @@ export default function Home() {
                     </div>
                 </div>
             </section>
+                </>
+            )}
 
             <section className={`${styles.cta} py-4 mt-3`}>
                 <div className="container">

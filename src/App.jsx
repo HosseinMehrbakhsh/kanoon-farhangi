@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+import { testSupabaseConnection } from "./lib/testSupabase";
 import { Routes, Route } from 'react-router-dom'
 import MainLayout from "./layouts/MainLayout"
 import Home from "./pages/Home"
@@ -7,6 +9,10 @@ import Activities from './pages/Activities'
 import SingleActivity from './pages/SingleActivity'
 
 function App() {
+  useEffect(() => {
+    testSupabaseConnection();
+  }, []);
+
   return (
     <MainLayout>
       <Routes>

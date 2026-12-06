@@ -1,14 +1,104 @@
-import Data from "../data/clubs-data"
+import { useEffect, useState } from "react"
 import styles from "./SingleClub.module.css"
 import { Link } from "react-router-dom"
 import Activity from "../components/activity"
 import GalleryImg from "../components/galleryImg"
 import { useSearchParams } from "react-router-dom"
+import { supabase } from "../lib/supabase"
 
 export default function SingleClub() {
     const [searchParams] = useSearchParams();
     const clubId = searchParams.get("id");
-    const club = Data.find((club) => (clubId == club.id ? club : null));
+    const [club, setClub] = useState(null)
+    const [isLoading, setIsLoading] = useState(true)
+    const [error, setError] = useState(null)
+    const [notFound, setNotFound] = useState(false)
+
+    useEffect(() => {
+        let isCurrent = true
+
+        async function fetchClub() {
+            setIsLoading(true)
+            setError(null)
+            setNotFound(false)
+            setClub(null)
+
+            if (!clubId) {
+                setNotFound(true)
+                setIsLoading(false)
+                return
+            }
+
+            try {
+                const { data: clubData, error: clubError } = await supabase
+                    .from("clubs")
+                    .select("id, title, main_img, mini_about, about, foundation, members, admin")
+                    .eq("id", clubId)
+                    .maybeSingle()
+
+                if (clubError) throw clubError
+                if (!clubData) {
+                    if (isCurrent) setNotFound(true)
+                    return
+                }
+
+                const { data: activityData, error: activitiesError } = await supabase
+                    .from("activities")
+                    .select("id, title, main_img, date")
+                    .eq("club_id", clubData.id)
+                    .order("id", { ascending: true })
+
+                if (activitiesError) throw activitiesError
+
+                if (isCurrent) {
+                    setClub({
+                        ...clubData,
+                        mainImg: clubData.main_img,
+                        miniAbout: clubData.mini_about,
+                        activities: (activityData ?? []).map((activity) => ({
+                            ...activity,
+                            mainImg: activity.main_img,
+                        })),
+                    })
+                }
+            } catch {
+                if (isCurrent) setError("دریافت اطلاعات کانون با خطا مواجه شد. لطفاً دوباره تلاش کنید.")
+            } finally {
+                if (isCurrent) setIsLoading(false)
+            }
+        }
+
+        fetchClub()
+
+        return () => {
+            isCurrent = false
+        }
+    }, [clubId])
+
+    if (isLoading || error || notFound || !club) {
+        const message = isLoading
+            ? "در حال دریافت اطلاعات کانون..."
+            : error || "کانون موردنظر پیدا نشد."
+
+        return (
+            <main>
+                <section className={`${styles.club_head} py-3 py-md-4 shadow-sm`}>
+                    <div className="container">
+                        <div className="d-flex flex-column align-items-center">
+                            <p className="m-0" role={error || notFound ? "alert" : "status"}>
+                                {message}
+                            </p>
+                            {notFound && (
+                                <Link to="/clubs" className={`${styles.single_club_btn} d-flex align-items-center gap-1 mt-3`}>
+                                    بازگشت به کانون‌ها
+                                </Link>
+                            )}
+                        </div>
+                    </div>
+                </section>
+            </main>
+        )
+    }
 
     const activitiesArr = club.activities.map(activity => (
         <Activity

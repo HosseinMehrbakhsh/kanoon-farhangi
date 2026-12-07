@@ -204,7 +204,7 @@ export default function AdminClubs() {
                                 </label>
                                 <label className={styles.field}>
                                     <span>آدرس تصویر اصلی</span>
-                                    <input name="main_img" value={form.main_img} onChange={updateForm} required dir="ltr" placeholder="/images/clubs/example/main.png" disabled={isSaving} />
+                                    <input name="main_img" value={form.main_img} onChange={updateForm} required dir="ltr" placeholder="https://s6.uupload.ir/files/6_wbpb7.webp" disabled={isSaving} />
                                 </label>
                                 <label className={styles.field}>
                                     <span>تاریخ تأسیس</span>

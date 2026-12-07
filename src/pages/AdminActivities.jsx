@@ -227,7 +227,7 @@ export default function AdminActivities() {
                                     </label>
                                     <label className={styles.field}>
                                         <span>آدرس تصویر اصلی</span>
-                                        <input name="main_img" value={form.main_img} onChange={updateForm} required dir="ltr" placeholder="/images/clubs/example/activity/main.png" disabled={isSaving} />
+                                        <input name="main_img" value={form.main_img} onChange={updateForm} required dir="ltr" placeholder="https://s6.uupload.ir/files/6_wbpb7.webp" disabled={isSaving} />
                                     </label>
                                     <label className={styles.field}>
                                         <span>تاریخ برگزاری</span>
@@ -247,11 +247,11 @@ export default function AdminActivities() {
                                     </label>
                                     <label className={`${styles.field} ${styles.fullWidth}`}>
                                         <span>تصاویر گالری (اختیاری؛ هر آدرس در یک خط)</span>
-                                        <textarea name="imgs" rows="4" value={form.imgs} onChange={updateForm} dir="ltr" placeholder="/images/clubs/example/activity/1.webp" disabled={isSaving} />
+                                        <textarea name="imgs" rows="4" value={form.imgs} onChange={updateForm} dir="ltr" placeholder="https://s6.uupload.ir/files/6_wbpb7.webp" disabled={isSaving} />
                                     </label>
                                     <label className={`${styles.field} ${styles.fullWidth}`}>
                                         <span>لینک ویدئو (اختیاری)</span>
-                                        <input name="video" type="url" value={form.video} onChange={updateForm} dir="ltr" placeholder="https://..." disabled={isSaving} />
+                                        <input name="video" type="url" value={form.video} onChange={updateForm} dir="ltr" placeholder="https://www.aparat.com/video/video/embed/videohash/n58hu06/vt/frame" disabled={isSaving} />
                                     </label>
                                 </div>
 

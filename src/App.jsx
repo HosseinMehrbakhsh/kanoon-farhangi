@@ -7,6 +7,8 @@ import Activities from './pages/Activities'
 import SingleActivity from './pages/SingleActivity'
 import AdminLogin from './pages/AdminLogin'
 import AdminPlaceholder from './pages/AdminPlaceholder'
+import AdminClubs from './pages/AdminClubs'
+import AdminActivities from './pages/AdminActivities'
 import ProtectedAdminRoute from './components/ProtectedAdminRoute'
 
 function App() {
@@ -23,6 +25,8 @@ function App() {
       <Route path="/admin/login" element={<AdminLogin />} />
       <Route path="/admin" element={<ProtectedAdminRoute />}>
         <Route index element={<AdminPlaceholder />} />
+        <Route path="clubs" element={<AdminClubs />} />
+        <Route path="activities" element={<AdminActivities />} />
       </Route>
     </Routes>
   )

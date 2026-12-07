@@ -7,10 +7,6 @@ const clubsData = [
         miniAbout: "عکاسی، گرافیک، تولید محتوا و رسانه‌های نوین",
         about:
             "کانون هنر و رسانه فضایی برای دانشجویان علاقه‌مند به هنرهای تجسمی، عکاسی، طراحی گرافیک و تولید محتوای دیجیتال است. اعضای این کانون با شرکت در کارگاه‌های آموزشی و فعالیت‌های گروهی، مهارت‌های هنری خود را تقویت می‌کنند و آثارشان را در نمایشگاه‌ها و رسانه‌های دانشگاه به نمایش می‌گذارند.",
-        gallery: [
-            "/kanoon-farhangi/images/clubs/art/akkasi/1.webp",
-            "/kanoon-farhangi/images/clubs/art/graphic/1.webp",
-        ],
         foundation: "1401/04/04",
         members: 24,
         admin: "آقای احمدی",
@@ -58,10 +54,6 @@ const clubsData = [
         miniAbout: "جلسات قرآنی، تدبر، تفسیر و محافل معنوی",
         about:
             "کانون قرآن و عترت با هدف ترویج فرهنگ قرآنی و آشنایی بیشتر دانشجویان با معارف اسلامی فعالیت می‌کند. برگزاری جلسات تدبر در قرآن، محافل انس با قرآن، مسابقات فرهنگی و نشست‌های گفت‌وگو از جمله برنامه‌های این کانون است.",
-        gallery: [
-            "/kanoon-farhangi/images/clubs/quran/recitation/1.webp",
-            "/kanoon-farhangi/images/clubs/quran/session/1.webp",
-        ],
         foundation: "1399/08/20",
         members: 38,
         admin: "خانم موسوی",
@@ -108,10 +100,6 @@ const clubsData = [
         miniAbout: "کتاب‌خوانی، نقد کتاب، معرفی نویسندگان و گفت‌وگو",
         about:
             "کانون کتاب و اندیشه بستری برای ترویج مطالعه و تبادل دیدگاه میان دانشجویان است. اعضای کانون در نشست‌های کتاب‌خوانی، معرفی آثار ادبی و علمی، نقد کتاب و گفت‌وگوهای فکری شرکت می‌کنند و تلاش دارند فضای دانشگاه را به محیطی پویا برای یادگیری تبدیل کنند.",
-        gallery: [
-            "/kanoon-farhangi/images/clubs/book/book_club/1.webp",
-            "/kanoon-farhangi/images/clubs/book/exhibition/1.webp",
-        ],
         foundation: "1400/02/12",
         members: 19,
         admin: "آقای رضایی",
@@ -158,10 +146,6 @@ const clubsData = [
         miniAbout: "برنامه‌نویسی، هوش مصنوعی، وب و مهارت‌های دیجیتال",
         about:
             "کانون فناوری و برنامه‌نویسی برای دانشجویان علاقه‌مند به فناوری‌های نوین، توسعه نرم‌افزار و حل مسئله فعالیت می‌کند. کارگاه‌های برنامه‌نویسی، جلسات انتقال تجربه، معرفی ابزارهای جدید و پروژه‌های گروهی از برنامه‌های این کانون هستند.",
-        gallery: [
-            "/kanoon-farhangi/images/clubs/technology/web_workshop/1.webp",
-            "/kanoon-farhangi/images/clubs/technology/ai_session/1.webp",
-        ],
         foundation: "1402/01/18",
         members: 42,
         admin: "آقای محمدی",
@@ -209,10 +193,6 @@ const clubsData = [
         miniAbout: "کمک‌های اولیه، مسئولیت اجتماعی و خدمت داوطلبانه",
         about:
             "این کانون با هدف تقویت روحیه مسئولیت‌پذیری اجتماعی و آشنایی دانشجویان با فعالیت‌های داوطلبانه تشکیل شده است. آموزش کمک‌های اولیه، پویش‌های حمایتی و برنامه‌های آگاهی‌بخشی درباره سلامت و ایمنی از محورهای فعالیت آن به شمار می‌روند.",
-        gallery: [
-            "/kanoon-farhangi/images/clubs/volunteer/first_aid/1.webp",
-            "/kanoon-farhangi/images/clubs/volunteer/campaign/1.webp",
-        ],
         foundation: "1400/09/05",
         members: 31,
         admin: "خانم کریمی",
@@ -259,10 +239,6 @@ const clubsData = [
         miniAbout: "ورزش همگانی، مسابقات دانشجویی و سبک زندگی سالم",
         about:
             "کانون ورزش و تندرستی با هدف افزایش نشاط دانشجویی و ترویج سبک زندگی سالم فعالیت می‌کند. برگزاری مسابقات دوستانه، برنامه‌های ورزشی گروهی و نشست‌های آشنایی با اصول تمرین و آمادگی جسمانی از جمله برنامه‌های آن است.",
-        gallery: [
-            "/kanoon-farhangi/images/clubs/sport/football/1.webp",
-            "/kanoon-farhangi/images/clubs/sport/fitness/1.webp",
-        ],
         foundation: "1398/11/10",
         members: 56,
         admin: "آقای حسینی",
@@ -310,10 +286,6 @@ const clubsData = [
         miniAbout: "شعر، داستان‌نویسی، نقد ادبی و شب‌های شعر",
         about:
             "کانون ادبیات و داستان‌نویسی محلی برای پرورش خلاقیت نوشتاری و علاقه به شعر و ادبیات است. نشست‌های شعرخوانی، کارگاه داستان کوتاه، بررسی آثار نویسندگان و انتشار نوشته‌های دانشجویان از فعالیت‌های این کانون محسوب می‌شوند.",
-        gallery: [
-            "/kanoon-farhangi/images/clubs/literature/poetry/1.webp",
-            "/kanoon-farhangi/images/clubs/literature/writing/1.webp",
-        ],
         foundation: "1401/07/16",
         members: 21,
         admin: "خانم جعفری",
@@ -360,10 +332,6 @@ const clubsData = [
         miniAbout: "فرهنگ حفاظت از طبیعت، بازیافت و پایداری محیطی",
         about:
             "کانون محیط زیست با هدف افزایش آگاهی درباره حفاظت از طبیعت و مسئولیت‌پذیری محیطی فعالیت می‌کند. اجرای پویش‌های پاک‌سازی، ترویج کاهش مصرف پلاستیک، آموزش تفکیک پسماند و آشنایی با راهکارهای زندگی پایدار از محورهای اصلی این کانون است.",
-        gallery: [
-            "/kanoon-farhangi/images/clubs/environment/cleanup/1.webp",
-            "/kanoon-farhangi/images/clubs/environment/recycling/1.webp",
-        ],
         foundation: "1402/03/22",
         members: 28,
         admin: "آقای نادری",

@@ -59,8 +59,9 @@ export default function AdminLogin() {
                     <div className="d-flex justify-content-between align-items-center">
                         <span className={styles.eyebrow}>پنل مدیریت</span>
                         <Link to="/" className="btn btn-outline-primary d-flex gap-1 align-items-center">
-                            <span>بازگشت</span>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-arrow-left preview-icon"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg>                        </Link>
+                            <span>صفحه‌اصلی</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-arrow-left preview-icon"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg>
+                        </Link>
                     </div>
                     <h1>ورود مدیر</h1>
                     <p>برای ادامه، اطلاعات حساب مدیر را وارد کنید.</p>

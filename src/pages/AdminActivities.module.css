@@ -1,0 +1,336 @@
+.page {
+    min-height: 100vh;
+    padding: clamp(24px, 5vw, 56px) 20px;
+    background: #f3f6fb;
+    color: var(--text-primary);
+}
+
+.container {
+    width: min(100%, 980px);
+    margin: 0 auto;
+}
+
+.backRow {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 16px;
+}
+
+.backButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1px solid rgb(5 34 87 / 13%);
+    border-radius: 10px;
+    background: #fff;
+    color: #536b8a;
+    font-size: 14px;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.backButton:hover {
+    border-color: rgb(84 162 255 / 50%);
+    background: #eaf3ff;
+    color: var(--primary-color);
+}
+
+.backButton svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+.header,
+.formHeading,
+.formActions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.header {
+    margin-bottom: 24px;
+}
+
+.header h1 {
+    margin: 0;
+    color: var(--primary-color);
+    font-size: clamp(24px, 4vw, 32px);
+    font-weight: 700;
+}
+
+.addButton,
+.submitButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 11px;
+    background: var(--primary-color);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.addButton:hover,
+.submitButton:hover:not(:disabled) {
+    background: #123f83;
+}
+
+.addButton svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-width: 2;
+}
+
+.formCard,
+.listCard {
+    border: 1px solid rgb(5 34 87 / 8%);
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 8px 26px rgb(5 34 87 / 5%);
+}
+
+.formCard {
+    margin-bottom: 22px;
+    padding: clamp(18px, 4vw, 28px);
+}
+
+.formHeading {
+    margin-bottom: 22px;
+}
+
+.formHeading h2 {
+    margin: 0;
+    color: var(--primary-color);
+    font-size: 20px;
+}
+
+.form {
+    display: grid;
+    gap: 18px;
+}
+
+.fieldsGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.field {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.fullWidth {
+    grid-column: 1 / -1;
+}
+
+.field input,
+.field textarea,
+.field select {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid rgb(5 34 87 / 18%);
+    border-radius: 10px;
+    outline: none;
+    background: #fff;
+    color: #1d2b42;
+    font: inherit;
+    font-weight: 400;
+}
+
+.field textarea {
+    min-height: auto;
+    resize: vertical;
+    line-height: 1.8;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+    border-color: var(--primary-color2);
+    box-shadow: 0 0 0 3px rgb(84 162 255 / 18%);
+}
+
+.field input:disabled,
+.field textarea:disabled,
+.field select:disabled {
+    background: #f1f5f9;
+}
+
+.formActions {
+    justify-content: flex-start;
+}
+
+.submitButton:disabled,
+.deleteButton:disabled,
+.cancelButton:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+.cancelButton {
+    min-height: 42px;
+    padding: 0 16px;
+    border: 1px solid rgb(5 34 87 / 15%);
+    border-radius: 10px;
+    background: #fff;
+    color: #53647b;
+    font: inherit;
+    cursor: pointer;
+}
+
+.cancelButton:hover:not(:disabled) {
+    background: #f3f6fb;
+}
+
+.listCard {
+    overflow: hidden;
+}
+
+.activityList {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.activityRow {
+    display: flex;
+    min-height: 72px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 20px;
+}
+
+.activityRow + .activityRow {
+    border-top: 1px solid #edf1f6;
+}
+
+.activityCopy {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.activityName {
+    overflow-wrap: anywhere;
+    color: var(--primary-color);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.clubName {
+    overflow-wrap: anywhere;
+    color: #61728a;
+    font-size: 13px;
+}
+
+.deleteButton {
+    display: grid;
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    border: 0;
+    border-radius: 10px;
+    background: #fff1f0;
+    color: #b42318;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.deleteButton:hover:not(:disabled) {
+    background: #ffe0dd;
+}
+
+.deleteButton svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+.state,
+.error {
+    margin: 0;
+    padding: 22px;
+    line-height: 1.8;
+}
+
+.state {
+    color: #61728a;
+}
+
+.error {
+    color: #a42a20;
+}
+
+.header .addButton:focus-visible,
+.backButton:focus-visible,
+.deleteButton:focus-visible,
+.submitButton:focus-visible,
+.cancelButton:focus-visible {
+    outline: 3px solid #78b5ff;
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .page {
+        padding: 20px 14px 36px;
+    }
+
+    .header {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .addButton {
+        width: 100%;
+    }
+
+    .fieldsGrid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .fullWidth {
+        grid-column: auto;
+    }
+
+    .formHeading {
+        align-items: flex-start;
+    }
+
+    .activityRow {
+        padding: 10px 14px;
+    }
+}

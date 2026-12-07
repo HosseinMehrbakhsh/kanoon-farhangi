@@ -3,9 +3,9 @@ import Footer from "../components/Footer";
 import Sidebar from "../components/sidebar";
 import MiniNav from "../components/MiniNav";
 import { useState, useEffect, useLayoutEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { Outlet, useLocation } from "react-router-dom";
 
-export default function MainLayout({ children }) {
+export default function MainLayout() {
     const { pathname, search } = useLocation()
 
     useLayoutEffect(() => {
@@ -44,7 +44,7 @@ export default function MainLayout({ children }) {
                 toggleSidebar={toggleSidebar}
             />
 
-            {children}
+            <Outlet />
 
             <Footer />
         </>

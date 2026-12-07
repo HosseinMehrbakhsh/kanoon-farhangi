@@ -74,6 +74,45 @@
   color: var(--secondary-color);
 }
 
+.search_actions {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 8px;
+  direction: rtl;
+}
+
+.mobile_actions {
+  direction: rtl;
+}
+
+.search_actions > form {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.account_link {
+  display: inline-flex;
+  flex: 0 0 34px;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: var(--secondary-color);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.account_link:hover {
+  color: var(--primary-color2);
+}
+
+.account_link:focus-visible {
+  outline: 2px solid var(--primary-color2);
+  outline-offset: 2px;
+}
+
 @media (max-width: 1199.98px) {
   .search_input {
     height: 40px;

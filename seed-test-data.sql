@@ -1,6 +1,6 @@
 WITH inserted_clubs AS (
     INSERT INTO clubs (
-        title, title_en, main_img, mini_about, about, gallery, foundation, members, admin
+        title, title_en, main_img, mini_about, about, foundation, members, admin
     )
     VALUES
         (
@@ -9,10 +9,6 @@ WITH inserted_clubs AS (
             '/kanoon-farhangi/images/clubs/art/main.png',
             'عکاسی، گرافیک، تولید محتوا و رسانه‌های نوین',
             'کانون هنر و رسانه فضایی برای دانشجویان علاقه‌مند به هنرهای تجسمی، عکاسی، طراحی گرافیک و تولید محتوای دیجیتال است. اعضای این کانون با شرکت در کارگاه‌های آموزشی و فعالیت‌های گروهی، مهارت‌های هنری خود را تقویت می‌کنند و آثارشان را در نمایشگاه‌ها و رسانه‌های دانشگاه به نمایش می‌گذارند.',
-            ARRAY[
-                '/kanoon-farhangi/images/clubs/art/akkasi/1.webp',
-                '/kanoon-farhangi/images/clubs/art/graphic/1.webp'
-            ]::text[],
             '1401/04/04',
             24,
             'آقای احمدی'
@@ -23,10 +19,6 @@ WITH inserted_clubs AS (
             '/kanoon-farhangi/images/clubs/quran/main.png',
             'جلسات قرآنی، تدبر، تفسیر و محافل معنوی',
             'کانون قرآن و عترت با هدف ترویج فرهنگ قرآنی و آشنایی بیشتر دانشجویان با معارف اسلامی فعالیت می‌کند. برگزاری جلسات تدبر در قرآن، محافل انس با قرآن، مسابقات فرهنگی و نشست‌های گفت‌وگو از جمله برنامه‌های این کانون است.',
-            ARRAY[
-                '/kanoon-farhangi/images/clubs/quran/recitation/1.webp',
-                '/kanoon-farhangi/images/clubs/quran/session/1.webp'
-            ]::text[],
             '1399/08/20',
             38,
             'خانم موسوی'

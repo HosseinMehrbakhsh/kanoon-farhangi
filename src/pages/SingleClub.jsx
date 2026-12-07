@@ -3,7 +3,6 @@ import styles from "./SingleClub.module.css"
 import detailImageStyles from "./DetailImage.module.css"
 import { Link } from "react-router-dom"
 import Activity from "../components/activity"
-import GalleryImg from "../components/galleryImg"
 import ImageWithFallback from "../components/ImageWithFallback"
 import { useSearchParams } from "react-router-dom"
 import { supabase } from "../lib/supabase"
@@ -113,14 +112,6 @@ export default function SingleClub() {
             date={activity.date}
         />
     ));
-
-    const gallaryArr = club.activities.map(activity => (
-        <GalleryImg
-            key={club.id + "." + activity.id}
-            src={activity.mainImg}
-        />
-    ))
-
 
     return (
         <main>
@@ -246,19 +237,6 @@ export default function SingleClub() {
                 </div>
             </section>
 
-            <section className="club_gallary py-3 py-md-4">
-                <div className="container pb-3">
-                    <div className="pb-3">
-                        <span className="fs-3">گالری</span>
-                    </div>
-
-                    <div className="row g-3 d-flex flex-nowrap overflow-x-auto">
-
-                        {gallaryArr}
-
-                    </div>
-                </div>
-            </section>
         </main>
     )
 }

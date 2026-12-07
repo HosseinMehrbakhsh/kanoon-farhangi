@@ -14,6 +14,8 @@ export default function SingleClub() {
     const [isLoading, setIsLoading] = useState(true)
     const [error, setError] = useState(null)
     const [notFound, setNotFound] = useState(false)
+    const [isContactModalOpen, setIsContactModalOpen] = useState(false)
+    const [copyMessage, setCopyMessage] = useState("")
 
     useEffect(() => {
         let isCurrent = true
@@ -33,7 +35,7 @@ export default function SingleClub() {
             try {
                 const { data: clubData, error: clubError } = await supabase
                     .from("clubs")
-                    .select("id, title, main_img, mini_about, about, foundation, members, admin")
+                    .select("id, title, main_img, mini_about, about, foundation, members, admin, admin_phone")
                     .eq("id", clubId)
                     .maybeSingle()
 
@@ -75,6 +77,35 @@ export default function SingleClub() {
             isCurrent = false
         }
     }, [clubId])
+
+    useEffect(() => {
+        if (!isContactModalOpen) return undefined
+
+        function handleEscape(event) {
+            if (event.key === "Escape") setIsContactModalOpen(false)
+        }
+
+        window.addEventListener("keydown", handleEscape)
+        return () => window.removeEventListener("keydown", handleEscape)
+    }, [isContactModalOpen])
+
+    function openContactModal() {
+        setCopyMessage("")
+        setIsContactModalOpen(true)
+    }
+
+    async function copyAdminPhone() {
+        const phone = typeof club.admin_phone === "string" ? club.admin_phone.trim() : ""
+        if (!phone) return
+
+        try {
+            if (!navigator.clipboard?.writeText) throw new Error("Clipboard API unavailable")
+            await navigator.clipboard.writeText(phone)
+            setCopyMessage("شماره تماس کپی شد")
+        } catch {
+            setCopyMessage("کپی شماره تماس انجام نشد. مجوز Clipboard مرورگر را بررسی کنید.")
+        }
+    }
 
     if (isLoading || error || notFound || !club) {
         const message = isLoading
@@ -193,10 +224,10 @@ export default function SingleClub() {
 
                                     <div className="col-12 col-md-4">
                                         <div className="d-flex justify-content-center justify-content-sm-start align-items-center h-100">
-                                            <a href="" className={`${styles.single_club_btn} d-flex align-items-center justify-content-between justify-content-sm-start gap-1 col-6 col-sm-auto`}>
+                                            <button type="button" onClick={openContactModal} className={`${styles.single_club_btn} d-flex align-items-center justify-content-between justify-content-sm-start gap-1 col-6 col-sm-auto`}>
                                                 <span>عضویت در کانون</span>
                                                 <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-arrow-left preview-icon"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg>
-                                            </a>
+                                            </button>
                                         </div>
                                     </div>
 
@@ -218,6 +249,43 @@ export default function SingleClub() {
                     </div>
                 </div>
             </section>
+
+            {isContactModalOpen && (
+                <div
+                    className={styles.modalBackdrop}
+                    onMouseDown={(event) => {
+                        if (event.target === event.currentTarget) setIsContactModalOpen(false)
+                    }}
+                >
+                    <section className={styles.contactModal} role="dialog" aria-modal="true" aria-labelledby="club-contact-title">
+                        <button
+                            className={styles.modalClose}
+                            type="button"
+                            aria-label="بستن پنجره"
+                            onClick={() => setIsContactModalOpen(false)}
+                        >
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12" /></svg>
+                        </button>
+                        <span className={styles.modalEyebrow}>راه ارتباطی</span>
+                        <h2 id="club-contact-title">ارتباط با مسئول کانون</h2>
+                        <p className={styles.modalClubName}>{club.title}</p>
+
+                        {club.admin_phone?.trim() ? (
+                            <div className={styles.phoneRow}>
+                                <span className={styles.phoneNumber} dir="ltr">{club.admin_phone}</span>
+                                <button className={styles.copyButton} type="button" onClick={copyAdminPhone}>
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" /></svg>
+                                    کپی شماره تماس
+                                </button>
+                            </div>
+                        ) : (
+                            <p className={styles.phoneMissing}>شماره تماس مسئول این کانون ثبت نشده است.</p>
+                        )}
+
+                        {copyMessage && <p className={styles.copyMessage} role="status">{copyMessage}</p>}
+                    </section>
+                </div>
+            )}
 
             <section className="club_last_activities py-3 py-md-4">
                 <div className="container">

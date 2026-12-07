@@ -12,6 +12,14 @@ const emptyForm = {
     foundation: "",
     members: "",
     admin: "",
+    admin_phone: "",
+}
+
+function normalizeIranianMobile(value) {
+    return value
+        .replace(/[۰-۹]/g, (digit) => String(digit.charCodeAt(0) - 0x06f0))
+        .replace(/[٠-٩]/g, (digit) => String(digit.charCodeAt(0) - 0x0660))
+        .replace(/[\s()-]/g, "")
 }
 
 export default function AdminClubs() {
@@ -69,6 +77,7 @@ export default function AdminClubs() {
             form.about,
             form.foundation,
             form.admin,
+            form.admin_phone,
         ]
 
         if (requiredValues.some((value) => !value.trim())) {
@@ -77,10 +86,16 @@ export default function AdminClubs() {
         }
 
         const members = Number(form.members)
+        const adminPhone = normalizeIranianMobile(form.admin_phone.trim())
 
 
         if (!Number.isInteger(members) || members < 0) {
             setFormError("تعداد اعضا باید یک عدد صحیح و غیرمنفی باشد.")
+            return
+        }
+
+        if (!/^(?:09\d{9}|\+989\d{9}|00989\d{9})$/.test(adminPhone)) {
+            setFormError("شماره موبایل را به‌صورت معتبر وارد کنید؛ مانند 09123456789 یا +989123456789.")
             return
         }
 
@@ -95,6 +110,7 @@ export default function AdminClubs() {
                 foundation: form.foundation,
                 members,
                 admin: form.admin.trim(),
+                admin_phone: adminPhone,
             })
 
             if (error) throw error
@@ -209,6 +225,21 @@ export default function AdminClubs() {
                                 <label className={styles.field}>
                                     <span>نام مدیر کانون</span>
                                     <input name="admin" value={form.admin} onChange={updateForm} required disabled={isSaving} />
+                                </label>
+                                <label className={styles.field}>
+                                    <span>شماره تماس مسئول کانون</span>
+                                    <input
+                                        name="admin_phone"
+                                        type="tel"
+                                        inputMode="tel"
+                                        autoComplete="tel"
+                                        value={form.admin_phone}
+                                        onChange={updateForm}
+                                        required
+                                        dir="ltr"
+                                        placeholder="09123456789"
+                                        disabled={isSaving}
+                                    />
                                 </label>
                             </div>
 
